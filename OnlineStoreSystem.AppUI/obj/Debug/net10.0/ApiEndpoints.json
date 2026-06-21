@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "OnlineStoreSystem.AppUI.Controllers.DiagnosticsController",
+    "Method": "LogException",
+    "RelativePath": "diagnostics/log-exception",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OnlineStoreSystem.AppUI.Controllers.DiagnosticsController\u002BExceptionDumpDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

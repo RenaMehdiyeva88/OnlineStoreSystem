@@ -1,0 +1,15 @@
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.AssemblyInfoInputs.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.AssemblyInfo.cs
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.csproj.CoreCompileInputs.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.csproj.AssemblyReference.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\bin\Debug\net10.0\OnlineStoreSystem.BLL.deps.json
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\bin\Debug\net10.0\OnlineStoreSystem.BLL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\bin\Debug\net10.0\OnlineStoreSystem.BLL.pdb
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\bin\Debug\net10.0\OnlineStoreSystem.DAL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\bin\Debug\net10.0\OnlineStoreSystem.DAL.pdb
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineSt.23CBED6F.Up2Date
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\refint\OnlineStoreSystem.BLL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\OnlineStoreSystem.BLL.pdb
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.BLL\obj\Debug\net10.0\ref\OnlineStoreSystem.BLL.dll

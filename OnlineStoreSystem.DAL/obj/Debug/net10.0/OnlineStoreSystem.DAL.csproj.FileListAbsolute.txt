@@ -1,0 +1,14 @@
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.csproj.AssemblyReference.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.AssemblyInfoInputs.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.AssemblyInfo.cs
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.csproj.CoreCompileInputs.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\bin\Debug\net10.0\OnlineStoreSystem.DAL.deps.json
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\bin\Debug\net10.0\OnlineStoreSystem.DAL.runtimeconfig.json
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\bin\Debug\net10.0\OnlineStoreSystem.DAL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\bin\Debug\net10.0\OnlineStoreSystem.DAL.pdb
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\refint\OnlineStoreSystem.DAL.dll
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.pdb
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\OnlineStoreSystem.DAL.genruntimeconfig.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.DAL\obj\Debug\net10.0\ref\OnlineStoreSystem.DAL.dll

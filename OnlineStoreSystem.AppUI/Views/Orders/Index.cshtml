@@ -1,0 +1,38 @@
+@model IEnumerable<OnlineStoreSystem.DAL.Entities.Order>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Your Orders</h2>
+    <p>
+        <a class="btn btn-primary" asp-action="Create">Create Order</a>
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th>Items</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.CreatedAt.ToString("g")</td>
+                    <td>@o.Status</td>
+                    <td>@(o.OrderItems?.Sum(i => i.Quantity) ?? 0)</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@o.Id">Details</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@o.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
