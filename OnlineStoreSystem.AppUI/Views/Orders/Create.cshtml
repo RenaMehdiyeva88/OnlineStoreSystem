@@ -1,44 +1,68 @@
 @model IEnumerable<OnlineStoreSystem.DAL.Entities.Product>
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Create Order";
 }
 
-<div class="container mt-4">
-    <h2>Create Order</h2>
+<div class="container mt-4" style="max-width:800px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Create Order</h2>
+        <a class="btn btn-outline-secondary" asp-action="Index">← Back</a>
+    </div>
 
     @if (ViewBag.Error != null)
     {
-        <div class="alert alert-danger">@ViewBag.Error</div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
     }
 
-    <form asp-action="Create" method="post">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var p in Model)
-                {
-                    <tr>
-                        <td>
-                            <input type="checkbox" name="productIds" value="@p.Id" />
-                        </td>
-                        <td>@p.Name</td>
-                        <td>@p.Price.ToString("C")</td>
-                        <td>
-                            <input type="number" name="quantities" value="1" min="1" class="form-control" style="width:80px;" />
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No products are currently in stock.</div>
+    }
+    else
+    {
+        <form asp-action="Create" method="post">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-semibold">Select Products</div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4" style="width:50px;"></th>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>In Stock</th>
+                                <th style="width:130px;">Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <input type="checkbox" class="form-check-input" name="productIds" value="@p.Id" />
+                                    </td>
+                                    <td class="fw-semibold">@p.Name</td>
+                                    <td class="text-success fw-semibold">@p.Price.ToString("C")</td>
+                                    <td><span class="badge bg-secondary">@p.StockQuantity</span></td>
+                                    <td>
+                                        <input type="number" name="quantities[@p.Id]" value="1" min="1" max="@p.StockQuantity"
+                                               class="form-control form-control-sm" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary">Create</button>
-        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
-    </form>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary px-4">Place Order</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    }
 </div>

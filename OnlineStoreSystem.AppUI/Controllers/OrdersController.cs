@@ -58,7 +58,7 @@ namespace OnlineStoreSystem.AppUI.Controllers
         // POST: /Orders/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(List<int> productIds, List<int> quantities)
+        public async Task<IActionResult> Create(List<int> productIds, Dictionary<int, int> quantities)
         {
             if (productIds == null || productIds.Count == 0)
             {
@@ -82,7 +82,7 @@ namespace OnlineStoreSystem.AppUI.Controllers
                 var product = await _db.Products.FindAsync(productIds[i]);
                 if (product == null) continue;
 
-                int qty = quantities.Count > i ? Math.Max(1, quantities[i]) : 1;
+                int qty = (quantities != null && quantities.TryGetValue(productIds[i], out int q)) ? Math.Max(1, q) : 1;
 
                 _db.OrderItems.Add(new OrderItem
                 {

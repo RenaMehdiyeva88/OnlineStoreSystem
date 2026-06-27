@@ -1,0 +1,68 @@
+@model OnlineStoreSystem.DAL.Entities.Order
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Order #" + Model.Id;
+
+    var badgeClass = Model.Status switch
+    {
+        OnlineStoreSystem.DAL.Enums.OrderStatus.Pending    => "bg-warning text-dark",
+        OnlineStoreSystem.DAL.Enums.OrderStatus.Processing => "bg-info text-dark",
+        OnlineStoreSystem.DAL.Enums.OrderStatus.Shipped    => "bg-primary",
+        OnlineStoreSystem.DAL.Enums.OrderStatus.Delivered  => "bg-success",
+        OnlineStoreSystem.DAL.Enums.OrderStatus.Cancelled  => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+    var total = Model.OrderItems.Sum(i => i.Price * i.Quantity);
+}
+
+<div class="container mt-4" style="max-width:720px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Order #@Model.Id</h2>
+            <span class="text-muted">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+        </div>
+        <a class="btn btn-outline-secondary" asp-action="Index">← Back</a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Order Details</span>
+            <span class="badge @badgeClass">@Model.Status</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Product</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-end">Unit Price</th>
+                        <th class="text-end pe-4">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold">@item.Product?.Name</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@item.Price.ToString("C")</td>
+                            <td class="text-end pe-4">@((item.Price * item.Quantity).ToString("C"))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold ps-4">Total</td>
+                        <td class="text-end pe-4 fw-bold text-success">@total.ToString("C")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete Order</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back to Orders</a>
+    </div>
+</div>

@@ -1,22 +1,47 @@
 @model OnlineStoreSystem.DAL.Entities.Order
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Delete Order";
 }
 
-<div class="container mt-4">
-    <h2>Delete Order #@Model.Id</h2>
-    <p>Are you sure you want to delete this order?</p>
-
-    <dl class="row">
-        <dt class="col-sm-2">Created</dt>
-        <dd class="col-sm-10">@Model.CreatedAt.ToString("g")</dd>
-        <dt class="col-sm-2">Items</dt>
-        <dd class="col-sm-10">@Model.OrderItems?.Sum(i => i.Quantity) ?? 0</dd>
-    </dl>
-
-    <form asp-action="DeleteConfirmed" method="post">
-        <input type="hidden" name="id" value="@Model.Id" />
-        <button type="submit" class="btn btn-danger">Delete</button>
-        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
-    </form>
+<div class="container mt-4" style="max-width:560px;">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white d-flex align-items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+            <strong>Delete Order #@Model.Id</strong>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-4">Are you sure you want to delete this order? This action cannot be undone.</p>
+            <dl class="row mb-0">
+                <dt class="col-5 text-muted fw-normal">Date Created</dt>
+                <dd class="col-7 fw-semibold">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</dd>
+                <dt class="col-5 text-muted fw-normal">Status</dt>
+                <dd class="col-7">
+                    @{
+                        var badgeClass = Model.Status switch
+                        {
+                            OnlineStoreSystem.DAL.Enums.OrderStatus.Pending     => "bg-warning text-dark",
+                            OnlineStoreSystem.DAL.Enums.OrderStatus.Processing  => "bg-info text-dark",
+                            OnlineStoreSystem.DAL.Enums.OrderStatus.Shipped     => "bg-primary",
+                            OnlineStoreSystem.DAL.Enums.OrderStatus.Delivered   => "bg-success",
+                            OnlineStoreSystem.DAL.Enums.OrderStatus.Cancelled   => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+                    }
+                    <span class="badge @badgeClass">@Model.Status</span>
+                </dd>
+                <dt class="col-5 text-muted fw-normal">Total Items</dt>
+                <dd class="col-7 fw-semibold">@(Model.OrderItems?.Sum(i => i.Quantity) ?? 0)</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            </form>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </div>
 </div>

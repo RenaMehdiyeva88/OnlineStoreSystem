@@ -208,3 +208,4 @@ C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.AppUI\bin\Debug\n
 C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.AppUI\bin\Debug\net10.0\OnlineStoreSystem.BLL.pdb
 C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.AppUI\bin\Debug\net10.0\OnlineStoreSystem.DAL.pdb
 C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.AppUI\obj\Debug\net10.0\OnlineStoreSystem.AppUI.csproj.AssemblyReference.cache
+C:\Users\Emil\source\repos\OnlineStoreSystem\OnlineStoreSystem.AppUI\obj\Debug\net10.0\OnlineStoreSystem.AppUI.sourcelink.json
